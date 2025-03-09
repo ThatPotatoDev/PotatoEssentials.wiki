@@ -1,4 +1,4 @@
-```
+```yaml
 # ALL STRINGS IN THIS CONFIG USE MINI MESSAGE FORMAT
 # https://docs.advntr.dev/minimessage/format.html
 
