@@ -1,6 +1,10 @@
+PotatoEssentials
+---
 ```yaml
 # ALL STRINGS IN THIS CONFIG USE MINI MESSAGE FORMAT
 # https://docs.advntr.dev/minimessage/format.html
+debug: false
+reloadDatapacks: false
 
 chat:
   enabled: false
@@ -11,6 +15,9 @@ chat:
     # - <name>
     # - <message>
   format: "<name>: <message>"
+  # in seconds
+  cooldown: 3
+  cooldownMessage: "<red>Please wait <cooldown> seconds before chatting again"
 
   filterWords: true
   filteredWords:
@@ -43,15 +50,41 @@ connectionMessages:
 chats:
   enabled: true
   format: "<chat-name> <dark_gray>»<white> <prefix><name><white>: <message>"
+  globalChannelName: "<yellow>Global</yellow>"
+  chatChannelIgnored: "<red>Cannot chat in channel <channel> because you've toggled it off!"
   customChats:
     staff:
-      name: "<gold>Staff Chat"
-      permission: "potatoessentials.chats.exampleStaff"
-      # optional field
-      command: "sc" # (needs server restart when first added)
+      name: "<gold>Staff Chat</gold>"
+      # - optional fields
+      permission: "potatoessentials.channels.examplestaff"
+      command: "sc"
+      cooldown: 0
+      # -
     #vip:
     #  name: "<green>VIP Chat"
-    #  permission: "potatoessentials.chats.exampleVIP"
+    ## - optional fields
+    #  permission: "potatoessentials.chats.examplevip"
+    #  command: "vc"
+    #  cooldown: 0 # in seconds
+
+serverLinks:
+  enabled: false
+  serverLinks:
+    example:
+      name: "<rainbow>Test Example Thingy"
+      # requires the 'https://' at the start of the string
+      url: "https://thatpotato.dev/PotatoEssentials"
+
+serverList:
+  motdEnabled: false
+  motd:
+    - "<rainbow>Example Line 1"
+    - "<rainbow>Example Line 2"
+  hoverInfoEnabled: false
+  # gradients don't work for this and IDK y
+  hoverInfo:
+    - "<aqua>Example 1"
+    - "<red>Example 2: <blue>fr"
 
 commands:
   message:
@@ -66,19 +99,25 @@ commands:
       # - <message>
     sender: "<gold>You <gray>»</gray> <receiver><reset>: <message>"
     receiver: "<gold><sender> <gray>»</gray> You<reset>: <message>"
-  broadcast:
-    enabled: true
-    message: "<newline>  <dark_gray>[<bold><red>SERVER ANNOUNCEMENT</red></bold>]<white> <message><newline>"
+
+    messagesDisabled: "<red><receiver>'s messages are disabled"
+
   messagetoggle:
     enabled: true
     toggledOff: "<gray>Private Messages have been<red> Disabled"
     toggledOn: "<gray>Private Messages have been<green> Enabled"
   reply:
     enabled: true
+    noReply: "<red>You don't have anyone to reply to!"
   socialspy:
     enabled: true
+    socialSpyEnabled: "<gray>[<gold>SocialSpy<gray>] <green>Enabled"
+    socialSpyDisabled: "<gray>[<gold>SocialSpy<gray>] <red>Disabled"
     # same vars as /message
     message: "<gray>[<gold>SS</gold>] » <yellow><sender></yellow> -> <yellow><receiver></yellow>:</gray> <message>"
+  broadcast:
+    enabled: true
+    message: "<newline>  <dark_gray>[<bold><red>SERVER ANNOUNCEMENT</red></bold>]<white> <message><newline>"
   tp:
     tpall-enabled: true
     tphere-enabled: true
@@ -89,10 +128,10 @@ commands:
     message: "<gray>Applied<yellow> <enchantment></yellow> to<yellow> <target></yellow> held item"
   feed:
     enabled: true
-    message: "<green>Successfully<gray> fed<yellow> <target>"
+    message: "<gray>Successfully fed<yellow> <target>"
   back:
     enabled: true
-    message: "<gold>You have teleported to <yellow>your <gold>previous location<dark_gray>!"
+    message: "<gray>You have teleported to <yellow>your <gray>previous location"
   flyspeed:
     enabled: true
   gamemode:
@@ -105,18 +144,28 @@ commands:
     enabled: true
   ping:
     enabled: true
+    pingMessage: "<yellow><player><gray>'s ping is <yellow><ping>"
   smite:
     enabled: true
+    smiteMessage: "<gray>Smiting <yellow><targets>"
   vanish:
     enabled: true
-  clearinventory: # /ci
+    vanishMsg: "<yellow><player><gray> is now in vanish."
+    unvanishMsg: "<player><gray> is no longer in vanish."
+  clearinventory:
     enabled: true
+    clearInventory: "<gray>Cleared<yellow> <target></yellow>'s Inventory"
   warp:
     enabled: true
+    warpWarp: "<gray>Warping to <yellow><warp-name>"
+    warpNotSet: "<red>Warp<yellow> <warp-name><red> is not set!"
   setwarp:
     enabled: true
+    warpExists: "<red>Warp <warp-name> already exists!"
+    warpSet: "<gray>Set Warp <yellow>'<warp-name>'</yellow> to<yellow> <location>"
   deletewarp:
     enabled: true
+    warpDeleted: "<gray>Successfully <red>deleted</red> Warp<yellow> '<warp-name>'"
   mutechat:
     enabled: true
     mute: "<red>Chat muted by <yellow><sender>"
@@ -125,18 +174,20 @@ commands:
     enabled: true
     say-message: "<gray>Making<yellow> <sudoed-players><gray> say: '<yellow><input></yellow>'"
     command-message: "<gray>Making<yellow> <sudoed-players><gray> execute: '<yellow><input></yellow>'"
-  report:
-    enabled: false
-    report-log-title: "<color:dark_gray><st>=====</color><gold><bold>Report Logs</gold><st><dark_gray>====="
-    report-log-format: "<yellow><reported><gray> was reported by</gray> '<reporter>'<gray> for<yellow> '<reason>'"
-    report-format: "<yellow><reported><gray> has been reported by</gray> '<reporter>'<gray> for<yellow> '<reason>'"
   uptime:
     enabled: true
     message: "<aqua><b>Uptime</b>: <gold><uptime>"
   channel:
     enabled: true
     chatChannelChange: "<yellow>Chat channel</yellow><gray> set to </gray><chat-name>"
-    chatNotFound: "<red>Chat <chat-name> does not exist!"
+    chatNotFound: "<red>Chat <chat-name> not found"
+    channelChangeIgnored: "<red>Cannot switch channel to <channel> because you've toggled it off!"
+  togglechannel:
+    enabled: true
+    toggledOff: "<gray>Messages for channel '<yellow><channel></yellow>' have been <red>Disabled"
+    toggledOn: "<gray>Messages for channel '<yellow><channel></yellow>' have been <green>Enabled"
+    toggledCurrentChannel: "<gray>Toggled current channel, moved to <global>"
+    toggleGlobal: "<red>Cannot toggle <global> channel"
   kit:
     enabled: true
     emptyInventory: "<red>You cannot create a kit with an empty inventory!"
@@ -154,4 +205,54 @@ commands:
     skinNotFound: "<red>Skin not found!"
   skull:
     enabled: true
+  troll:
+    enabled: false
+    attemptCrashSelf: "<red>You cannot crash yourself!"
+    crash: "<gray>Crashing <yellow><target>"
+    demoSingle: "<gray>Showing demo screen to <yellow><target>"
+    demoMany: "<gray>Showing demo screen to <yellow><count> Players"
+  teleportcenter:
+    enabled: true
+```
+PotatoDiscordLink:
+---
+```yaml
+debug: false
+reloadDatapacks: false
+linkRequiredToJoin: false
+
+botToken: "TOKEN_HERE"
+discordInvite: "https://discord.gg/CHANGEME"
+# the role id of the role the user gets when linked
+# leave blank for none
+linkedRole: ""
+messages:
+  discord:
+    alreadyLinked: "You are already linked to <username> (<uuid>)"
+    linked: "Your Discord account has been linked to <player> (<uuid>)"
+    unlinked: "Unlinked from <player> (<uuid>)"
+    invalidCode: "Invalid code"
+    notLinked: "You're not currently linked!"
+  minecraft:
+    linked: "<aqua>Your UUID has been linked to Discord user <username> (<id>)"
+    unlinked: "<aqua>Unlinked your Minecraft account from your Discord account"
+    kickUnlinked: "<gray>You must link your <aqua>Discord</aqua> account to join! Rejoin to get a linking code"
+    alreadyLinked: "<red>You're already linked!"
+    linkMessage:
+    - "<gray>Your link<aqua><b> code is <code></b></aqua>."
+    - "Use /link in the <aqua>Discord server</aqua> to link your account<newline>"
+    - "<gray>Discord Invite » <aqua><invite>"
+    codeHoverMsg: "Click to copy code"
+    notLinked: "<red>Your Minecraft account isn't currently linked with a Discord account"
+
+commands:
+  link:
+    enabled: true
+  unlink:
+    enabled: true
+  linked:
+    enabled: true
+    listPrefix: "<aqua>Linked players: <gray>"
+    listFormat: "<name> (@<discord>)"
+    listDelimiter: "<aqua>, </aqua>"
 ```
