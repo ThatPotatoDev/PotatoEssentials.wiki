@@ -12,7 +12,7 @@ Triggered when a player sends a private message using `/msg` or `/reply`.
   - `getReceiver()`: Returns the Player receiving the message.
   - `getMessageContent()`: Returns the raw string message.
   - `getSenderMessage()`: Returns the formatted Component seen by the sender.
-  - `isReply()`: Boolean indicating if `/reply` was used.
+  - `isReply()`: Boolean indicating if the message was a reply (e.g. `/reply`).
 
 ### VanishToggleEvent
 Triggered when a player's vanish state changes.
