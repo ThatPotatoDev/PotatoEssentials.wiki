@@ -1,10 +1,9 @@
 PotatoEssentials
 ---
 ```yaml
-# ALL STRINGS IN THIS CONFIG USE MINI MESSAGE FORMAT
+# ALL MESSAGES IN THIS CONFIG USE MINI MESSAGE FORMAT
 # https://docs.advntr.dev/minimessage/format.html
 debug: false
-reloadDatapacks: false
 
 chat:
   enabled: false
@@ -218,7 +217,6 @@ PotatoDiscordLink
 ---
 ```yaml
 debug: false
-reloadDatapacks: false
 linkRequiredToJoin: false
 
 botToken: "TOKEN_HERE"
