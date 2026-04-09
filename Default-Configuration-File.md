@@ -214,7 +214,7 @@ commands:
   teleportcenter:
     enabled: true
 ```
-PotatoDiscordLink:
+PotatoDiscordLink
 ---
 ```yaml
 debug: false
