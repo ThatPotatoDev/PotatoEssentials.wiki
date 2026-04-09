@@ -1,3 +1,3 @@
 Credits
-- **ThatPotatoDev** (Plugin Creator)
-- **InariDev** (Wiki Creator)
+- ThatPotatoDev (Plugin Creator)
+- InariDev (Wiki Creator)
