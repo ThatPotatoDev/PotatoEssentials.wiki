@@ -20,5 +20,5 @@ Once the plugin is installed, you can use `/potatoessentials info` to verify the
 
 # Credits
 ---
-- **InariDev** (Wiki Creator)
 - **ThatPotatoDev** (Plugin Creator)
+- **InariDev** (Wiki Creator)
