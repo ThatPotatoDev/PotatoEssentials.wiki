@@ -8,11 +8,11 @@ PotatoEssentials provides several custom events for developers to extend functio
 Triggered when a player sends a private message using `/msg` or `/reply`.
 
 - **Methods:**
-  - `getSender()`: Returns the Player sending the message.
-  - `getReceiver()`: Returns the Player receiving the message.
-  - `getMessageContent()`: Returns the raw string message.
-  - `getSenderMessage()`: Returns the formatted Component seen by the sender.
-  - `isReply()`: Boolean indicating if the message was a reply (e.g. `/reply`).
+  - `getSender() Player`: Returns the Player sending the message.
+  - `getReceiver() Player `: Returns the Player receiving the message.
+  - `getMessageContent() String`: Returns the raw message.
+  - `getSenderMessage() Component`: Returns the formatted Component seen by the sender.
+  - `isReply() boolean`: indicating if the message was a reply (e.g. `/reply`).
 
 ### VanishToggleEvent
 Triggered when a player's vanish state changes.
