@@ -18,7 +18,7 @@ Welcome to PotatoEssentials! This guide will walk you through the initial setup 
 
 Once the plugin is installed, you can use `/potatoessentials info` to verify the version and `/potatoessentials reload` to apply configuration changes.
 
-# Credits
 ---
+#### Credits
 - **ThatPotatoDev** (Plugin Creator)
 - **InariDev** (Wiki Creator)
