@@ -20,9 +20,9 @@ chats:
 ```
 #### Breakdown
 - `name`: The chat's name shown when switching channels.
-- `permission`: The permission required to use the command (see next).
-- `command`: The command to register that is used as a shortcut to talk in this channel (e.g. "sc <message>").
-- `cooldown`: The cooldown to speak in this channel, bypassed by the permission "potatoessentials.chat.bypass-cooldown"
+- (optional) `(optional) permission`: The permission required to use the command (see next).
+- (optional) `command`: The command to register that is used as a shortcut to talk in this channel (e.g. "sc <message>").
+- (optional) `cooldown`: The cooldown to speak in this channel, bypassed by the permission "potatoessentials.chat.bypass-cooldown"
 
 ## Messaging Commands
 - `/channel <channel>`: Switches the player's current channel to the specified channel if they have permission.
