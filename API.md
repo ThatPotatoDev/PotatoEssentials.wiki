@@ -9,7 +9,7 @@ Triggered when a player sends a private message using `/msg` or `/reply`.
 
 - **Methods:**
   - `getSender() Player`: Returns the player sending the message.
-  - `getReceiver() Player `: Returns the player receiving the message.
+  - `getReceiver() Player`: Returns the player receiving the message.
   - `getMessageContent() String`: Returns the raw message.
   - `getSenderMessage() Component`: Returns message shown to the sender.
   - `getReceiverMessage() Component`: Returns message shown to the receiver.
@@ -19,7 +19,7 @@ Triggered when a player sends a private message using `/msg` or `/reply`.
 Triggered when a player's vanish state changes.
 
 - **Methods:**
-  - `isVanished()`: Returns true if the player is now hidden.
+  - `isVanished() boolean`: Returns true if the player is now hidden.
 
 ### `ChatCooldownEvent`
 Triggered when a player is blocked from chatting by the cooldown system.
